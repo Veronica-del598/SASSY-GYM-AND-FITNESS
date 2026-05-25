@@ -1,0 +1,690 @@
+﻿:root {
+    --bg: #050505;
+    --panel: rgba(15, 15, 15, 0.85);
+    --panel-strong: rgba(24, 24, 24, 0.96);
+    --text: #c5c3c3;
+    --muted: #b8b8b8;
+    --primary: #ff7a00;
+    --secondary: #ffbf75;
+    --accent: #ffffff;
+    --shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at top, rgba(255,122,0,0.16), transparent 22%),
+                linear-gradient(180deg, #050505 0%, #070707 100%);
+    min-height: 100%;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+.container {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 0 auto;
+}
+.site-header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    backdrop-filter: blur(18px);
+    background: rgba(5,5,5,0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.brand-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+.logo {
+    font-size: 1.35rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: var(--text);
+}
+.logo span {
+    color: var(--primary);
+}
+.main-nav {
+    display: flex;
+    gap: 1.25rem;
+}
+.main-nav a {
+    color: var(--muted);
+    font-size: 0.95rem;
+    transition: color 0.25s ease;
+}
+.main-nav a:hover {
+    color: var(--text);
+}
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 0.35rem;
+    flex-direction: column;
+    padding: 0.5rem;
+}
+.nav-toggle span {
+    width: 28px;
+    height: 3px;
+    background: var(--text);
+    border-radius: 999px;
+}
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding-top: 6rem;
+    overflow: hidden;
+}
+.video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5,5,5,0.1), rgba(5,5,5,0.95) 75%);
+}
+.hero-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 3rem 0;
+}
+.hero-copy {
+    max-width: 620px;
+}
+.eyebrow {
+    text-transform: uppercase;
+    color: var(--secondary);
+    letter-spacing: 0.24em;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+.hero-copy h1 {
+    font-size: clamp(2.7rem, 4vw, 4.25rem);
+    line-height: 0.95;
+    margin: 0 0 1.2rem;
+}
+.hero-copy p {
+    color: var(--muted);
+    max-width: 34rem;
+    line-height: 1.8;
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.95rem 1.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+}
+.btn-primary {
+    color: #050505;
+    background: linear-gradient(135deg, var(--primary), #ff9f33);
+    box-shadow: 0 18px 45px rgba(255,122,0,0.23);
+}
+.btn-secondary {
+    color: var(--text);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+}
+.btn-tertiary {
+    color: var(--text);
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.18);
+}
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+.stat-card {
+    padding: 1.8rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2rem;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+}
+.stat-card p {
+    margin: 0.8rem 0 0;
+    color: var(--muted);
+}
+.counter-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+}
+.section-heading {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.section-label {
+    text-transform: uppercase;
+    color: var(--secondary);
+    letter-spacing: 0.24em;
+    font-size: 0.78rem;
+}
+.section-heading h2 {
+    font-size: clamp(2rem, 2.6vw, 3rem);
+    margin: 0.75rem auto 1rem;
+    max-width: 720px;
+}
+.section-heading p {
+    color: var(--muted);
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+.about-grid,
+.membership-grid,
+.plans-grid,
+.trainers-grid,
+.programs-grid,
+.booking-grid,
+.tracker-grid,
+.gallery-grid,
+.contact-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+.about-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.glass-card {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 32px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+}
+.glass-card h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+.card-icon {
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    background: rgba(255,122,0,0.14);
+    color: var(--primary);
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+}
+.membership-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.plan-card,
+.trainer-card,
+.program-card,
+.booking-form,
+.booking-info,
+.tracker-card,
+.tracker-summary,
+.contact-details,
+.contact-form {
+    min-height: 100%;
+}
+.plan-card {
+    padding: 2.25rem;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.plan-card:hover,
+.trainer-card:hover,
+.program-card:hover,
+.glass-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,122,0,0.28);
+}
+.plan-badge {
+    display: inline-flex;
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255,122,0,0.14);
+    color: var(--secondary);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+.plan-price {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+    line-height: 1;
+}
+.plan-price span {
+    display: block;
+    font-size: 1rem;
+    color: var(--muted);
+}
+.plan-card ul,
+.program-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    line-height: 1.9;
+}
+.plan-card.featured {
+    background: linear-gradient(180deg, rgba(255,122,0,0.14), rgba(255,122,0,0.05));
+    border-color: rgba(255,122,0,0.24);
+}
+.trainer-card,
+.program-card {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 1rem;
+    align-items: center;
+    overflow: hidden;
+}
+.trainer-card img,
+.program-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+}
+.trainer-copy,
+.program-content {
+    display: grid;
+    gap: 0.55rem;
+}
+.trainer-copy p,
+.program-content p {
+    margin: 0;
+    color: var(--muted);
+}
+.social-links {
+    display: flex;
+    gap: 0.65rem;
+}
+.social-links a {
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+.filter-row,
+.program-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+}
+.search-group input,
+.program-filter-row input,
+.program-filter-row select,
+label input,
+label select,
+label textarea {
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    border-radius: 16px;
+    color: var(--text);
+    padding: 0.95rem 1rem;
+}
+label textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+label {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+.filter-buttons {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, max-content));
+    gap: 0.65rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+.filter-btn {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    padding: 0.8rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: rgba(255,122,0,0.16);
+    color: var(--text);
+    border-color: rgba(255,122,0,0.4);
+}
+.booking-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+}
+.booking-form {
+    display: grid;
+}
+.booking-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+.booking-form button {
+    margin-top: 0.5rem;
+}
+.availability-status {
+    margin-top: 1.5rem;
+    padding: 1.35rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+}
+.testimonial-slider {
+    display: grid;
+    gap: 1.5rem;
+}
+.testimonial-card {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.5rem;
+    opacity: 0.12;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.testimonial-card.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.testimonial-media {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+}
+.testimonial-media span {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    background: rgba(255,122,0,0.9);
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+.testimonial-copy h3 {
+    margin: 0 0 1rem;
+}
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+}
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: transparent;
+    cursor: pointer;
+}
+.slider-dot.active {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.tracker-grid {
+    grid-template-columns: 0.9fr 0.9fr;
+}
+.bmi-results,
+.progress-group,
+.fitness-metrics {
+    margin-top: 1.5rem;
+}
+.progress-bar {
+    width: 100%;
+    height: 0.95rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+}
+.progress-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #ffb970);
+}
+.fitness-metrics {
+    display: grid;
+    gap: 1rem;
+}
+.fitness-metrics div {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+}
+.gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+    gap: 1rem;
+}
+.gallery-item {
+    overflow: hidden;
+    border-radius: 28px;
+    position: relative;
+}
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+.contact-grid {
+    grid-template-columns: 0.9fr 1fr;
+}
+.contact-details {
+    display: grid;
+    gap: 1.25rem;
+}
+.contact-info div {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+}
+.contact-info a,
+.social-links-footer a {
+    color: var(--secondary);
+}
+.social-links-footer {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.map-frame iframe {
+    width: 100%;
+    min-height: 320px;
+    border: 0;
+    border-radius: 28px;
+}
+.site-footer {
+    padding: 3rem 0 1.5rem;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 2rem;
+    color: var(--muted);
+}
+.footer-logo {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+.footer-grid h4 {
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+.footer-grid a {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+.newsletter-form {
+    display: grid;
+    gap: 0.75rem;
+}
+.newsletter-form input {
+    width: 100%;
+}
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    color: var(--muted);
+    text-align: center;
+}
+.feedback-modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.78);
+    z-index: 50;
+    padding: 1.5rem;
+}
+.feedback-modal.show {
+    display: flex;
+}
+.modal-card {
+    max-width: 460px;
+    width: 100%;
+    padding: 2rem;
+    border-radius: 30px;
+    background: rgba(12,12,12,0.96);
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    box-shadow: 0 28px 90px rgba(0,0,0,0.4);
+}
+.modal-card h3 {
+    margin-top: 0;
+}
+@media (max-width: 1024px) {
+    .hero-content,
+    .about-grid,
+    .membership-grid,
+    .plans-grid,
+    .trainers-grid,
+    .programs-grid,
+    .booking-grid,
+    .tracker-grid,
+    .gallery-grid,
+    .contact-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 780px) {
+    .main-nav {
+        position: fixed;
+        inset: 5.5rem 0 auto auto;
+        flex-direction: column;
+        background: rgba(5,5,5,0.98);
+        gap: 0;
+        padding: 1.5rem;
+        transform: translateY(-140%);
+        transition: transform 0.25s ease;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+    }
+    .main-nav.open {
+        transform: translateY(0);
+    }
+    .nav-toggle {
+        display: flex;
+    }
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+    .filter-buttons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .testimonial-card,
+    .program-card,
+    .trainer-card {
+        grid-template-columns: 1fr;
+    }
+    .booking-row {
+        grid-template-columns: 1fr;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 520px) {
+    .filter-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-copy h1 {
+        font-size: 2.5rem;
+    }
+    .stat-card {
+        padding: 1.35rem;
+    }
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: transform 0.7s ease, opacity 0.7s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}

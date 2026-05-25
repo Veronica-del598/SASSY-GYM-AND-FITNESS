@@ -1,0 +1,618 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASSY GYM AND FITNESS</title>
+    <meta name="description" content="Premium gym membership website for SASSY GYM AND FITNESS on Croton–Murram Road. Accountability-driven fitness coaching, community support, and transformation journeys.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-ring"></div>
+        <p>Preparing your premium training experience...</p>
+    </div>
+    <header class="site-header">
+        <div class="brand-nav container">
+            <a href="#hero" class="logo">SASSY <span>GYM</span></a>
+            <nav class="main-nav" id="mainNav">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#plans">Plans</a>
+                <a href="#trainers">Trainers</a>
+                <a href="#programs">Programs</a>
+                <a href="#booking">Book</a>
+                <a href="#testimonials">Stories</a>
+                <a href="#bmi">Tracker</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section" id="hero">
+            <video class="video-bg" autoplay muted loop playsinline poster="https://images.pexels.com/photos/416778/pexels-photo-416778.jpeg">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-young-focused-man-running-on-the-treadmill-6586-large.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content container">
+                <div class="hero-copy">
+                    <p class="eyebrow">Croton–Murram Road premium fitness club</p>
+                    <h1>Train Hard. Stay Accountable. Transform for Life.</h1>
+                    <p>Elite coaching, proven routines, and a community built for long-term results. Join the high-performance movement.</p>
+                    <div class="hero-actions">
+                        <a href="#booking" class="btn btn-primary">Join Now</a>
+                        <a href="#booking" class="btn btn-secondary">Book Session</a>
+                        <a href="#programs" class="btn btn-tertiary">Explore Programs</a>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card animated-card">
+                        <span class="counter-number" data-target="1450">0</span>
+                        <p>Active Members</p>
+                    </div>
+                    <div class="stat-card animated-card">
+                        <span class="counter-number" data-target="28">0</span>
+                        <p>Certified Trainers</p>
+                    </div>
+                    <div class="stat-card animated-card">
+                        <span class="counter-number" data-target="320">0</span>
+                        <p>Success Stories</p>
+                    </div>
+                    <div class="stat-card animated-card">
+                        <span class="counter-number" data-target="5400">0</span>
+                        <p>Programs Completed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="about-section" id="about">
+            <div class="container section-heading">
+                <span class="section-label">About Us</span>
+                <h2>Results-driven coaching, progressive systems, accountability at every step.</h2>
+                <p>SASSY GYM AND FITNESS combines transformation journeys, community support, and structured coaching to help members stay consistent and achieve measurable long-term results.</p>
+            </div>
+            <div class="about-grid container">
+                <article class="glass-card reveal">
+                    <div class="card-icon">⚡</div>
+                    <h3>Accountability Coaching</h3>
+                    <p>Daily check-ins, tailored feedback, and progress monitoring to keep every session purposeful.</p>
+                </article>
+                <article class="glass-card reveal">
+                    <div class="card-icon">📊</div>
+                    <h3>Structured Progress Systems</h3>
+                    <p>Workout plans and nutrition guidance built around milestones, strength cycles, and sustainable growth.</p>
+                </article>
+                <article class="glass-card reveal">
+                    <div class="card-icon">🤝</div>
+                    <h3>Community Transformation</h3>
+                    <p>Supportive training groups, workshops, and premium coaching sessions that empower your fitness network.</p>
+                </article>
+            </div>
+        </section>
+        <section class="membership-section" id="membership">
+            <div class="container section-heading">
+                <span class="section-label">Membership System</span>
+                <h2>Secure registration, login, and progress tracking built for premium members.</h2>
+            </div>
+            <div class="membership-grid container">
+                <div class="membership-card glass-card reveal">
+                    <h3>Sign Up</h3>
+                    <form action="index.php" method="post" id="registerForm" class="form-card">
+                        <input type="hidden" name="action" value="register">
+                        <label>Full Name<input type="text" name="full_name" placeholder="Jane Doe" required></label>
+                        <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+                        <label>Password<input type="password" name="password" placeholder="Secure password" required></label>
+                        <label>Membership Plan<select name="membership" required>
+                            <option value="Starter Plan">Starter Plan</option>
+                            <option value="Pro Plan">Pro Plan</option>
+                            <option value="Elite Transformation Plan">Elite Transformation Plan</option>
+                        </select></label>
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+                </div>
+                <div class="membership-card glass-card reveal">
+                    <h3>Member Login</h3>
+                    <form action="index.php" method="post" id="loginForm" class="form-card">
+                        <input type="hidden" name="action" value="login">
+                        <label>Email<input type="email" name="email" placeholder="member@example.com" required></label>
+                        <label>Password<input type="password" name="password" placeholder="Enter password" required></label>
+                        <button type="submit" class="btn btn-secondary">Secure Login</button>
+                    </form>
+                </div>
+                <div class="dashboard-card glass-card reveal">
+                    <h3>Member Dashboard Simulation</h3>
+                    <div class="dashboard-stats">
+                        <div><strong>Weekly Sessions</strong><span>5 / 5</span></div>
+                        <div><strong>Accountability Score</strong><span>94%</span></div>
+                        <div><strong>Fat Loss Target</strong><span>3.2 kg</span></div>
+                    </div>
+                    <div class="progress-group">
+                        <span>Progress Cycle</span>
+                        <div class="progress-bar"><span style="width: 78%;"></span></div>
+                        <small>78% complete</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="plans-section" id="plans">
+            <div class="container section-heading">
+                <span class="section-label">Membership Plans</span>
+                <h2>Choose the training experience that fits your transformation goals.</h2>
+            </div>
+            <div class="plans-grid container">
+                <article class="plan-card glass-card reveal">
+                    <div class="plan-badge">Starter</div>
+                    <h3>Starter Plan</h3>
+                    <p class="plan-price">$49<span>/month</span></p>
+                    <ul>
+                        <li>Access to premium equipment</li>
+                        <li>2 coaching sessions per week</li>
+                        <li>Basic nutrition guide</li>
+                        <li>Community workouts</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary">Get Started</a>
+                </article>
+                <article class="plan-card glass-card reveal featured">
+                    <div class="plan-badge">Pro</div>
+                    <h3>Pro Plan</h3>
+                    <p class="plan-price">$89<span>/month</span></p>
+                    <ul>
+                        <li>Unlimited training access</li>
+                        <li>Weekly accountability check-ins</li>
+                        <li>Personalised meal plan</li>
+                        <li>Advanced progress tracking</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-secondary">Upgrade Now</a>
+                </article>
+                <article class="plan-card glass-card reveal">
+                    <div class="plan-badge">Elite</div>
+                    <h3>Elite Transformation Plan</h3>
+                    <p class="plan-price">$149<span>/month</span></p>
+                    <ul>
+                        <li>Dedicated coach & mentor</li>
+                        <li>Daily training accountability</li>
+                        <li>Nutrition, recovery, mindset</li>
+                        <li>Priority booking & support</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary">Join Elite</a>
+                </article>
+            </div>
+        </section>
+        <section class="trainers-section" id="trainers">
+            <div class="container section-heading">
+                <span class="section-label">Trainer Showcase</span>
+                <h2>Find your coaching partner with elite specialization.</h2>
+            </div>
+            <div class="filter-row container reveal">
+                <div class="search-group">
+                    <input type="search" id="trainerSearch" placeholder="Search trainers by name or speciality...">
+                </div>
+                <div class="filter-buttons" id="trainerFilters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Weight Loss">Weight Loss</button>
+                    <button class="filter-btn" data-filter="Strength Training">Strength Training</button>
+                    <button class="filter-btn" data-filter="Yoga">Yoga</button>
+                    <button class="filter-btn" data-filter="Cardio">Cardio</button>
+                    <button class="filter-btn" data-filter="CrossFit">CrossFit</button>
+                    <button class="filter-btn" data-filter="Bodybuilding">Bodybuilding</button>
+                </div>
+            </div>
+            <div class="trainers-grid container">
+                <article class="trainer-card glass-card reveal" data-category="Strength Training">
+                    <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg" alt="Trainer Joel">
+                    <div class="trainer-copy">
+                        <h3>Joel Carter</h3>
+                        <p>Strength Training Specialist</p>
+                        <p>8 years experience • 4.9 rating</p>
+                        <p>Certified NFPT Coach, Muscle & Performance</p>
+                        <div class="social-links">
+                            <a href="#">IG</a><a href="#">FB</a><a href="#">TW</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="trainer-card glass-card reveal" data-category="Cardio">
+                    <img src="https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg" alt="Trainer Mia">
+                    <div class="trainer-copy">
+                        <h3>Mia Thompson</h3>
+                        <p>Cardio + Endurance Coach</p>
+                        <p>7 years experience • 4.8 rating</p>
+                        <p>ACE, Heart Rate Optimization</p>
+                        <div class="social-links">
+                            <a href="#">IG</a><a href="#">FB</a><a href="#">TW</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="trainer-card glass-card reveal" data-category="Yoga">
+                    <img src="https://images.pexels.com/photos/4056723/pexels-photo-4056723.jpeg" alt="Trainer Ava">
+                    <div class="trainer-copy">
+                        <h3>Ava Reed</h3>
+                        <p>Holistic Mobility & Yoga</p>
+                        <p>6 years experience • 4.9 rating</p>
+                        <p>RYT 500, Recovery Specialist</p>
+                        <div class="social-links">
+                            <a href="#">IG</a><a href="#">FB</a><a href="#">TW</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="trainer-card glass-card reveal" data-category="CrossFit">
+                    <img src="https://images.pexels.com/photos/4164032/pexels-photo-4164032.jpeg" alt="Trainer Cole">
+                    <div class="trainer-copy">
+                        <h3>Cole Bennett</h3>
+                        <p>CrossFit & Conditioning</p>
+                        <p>9 years experience • 4.9 rating</p>
+                        <p>CF-L1, Olympic Lifting Coach</p>
+                        <div class="social-links">
+                            <a href="#">IG</a><a href="#">FB</a><a href="#">TW</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="trainer-card glass-card reveal" data-category="Bodybuilding">
+                    <img src="https://images.pexels.com/photos/1421286/pexels-photo-1421286.jpeg" alt="Trainer Luna">
+                    <div class="trainer-copy">
+                        <h3>Luna Harper</h3>
+                        <p>Bodybuilding & Strength</p>
+                        <p>10 years experience • 5.0 rating</p>
+                        <p>IFBB Pro, Supplement Coach</p>
+                        <div class="social-links">
+                            <a href="#">IG</a><a href="#">FB</a><a href="#">TW</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="trainer-card glass-card reveal" data-category="Weight Loss">
+                    <img src="https://images.pexels.com/photos/4324027/pexels-photo-4324027.jpeg" alt="Trainer Zoe">
+                    <div class="trainer-copy">
+                        <h3>Zoe Martinez</h3>
+                        <p>Weight Loss Coach</p>
+                        <p>5 years experience • 4.8 rating</p>
+                        <p>NASM Certified, Nutrition Coach</p>
+                        <div class="social-links">
+                            <a href="#">IG</a><a href="#">FB</a><a href="#">TW</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="programs-section" id="programs">
+            <div class="container section-heading">
+                <span class="section-label">Workout Programs</span>
+                <h2>Premium training tracks for every goal and fitness level.</h2>
+            </div>
+            <div class="program-filter-row container reveal">
+                <input type="search" id="programSearch" placeholder="Search programs by goal, trainer, or intensity...">
+                <select id="programGoal" aria-label="Filter by goal">
+                    <option value="all">All Goals</option>
+                    <option value="Fat Loss">Fat Loss</option>
+                    <option value="Muscle Gain">Muscle Gain</option>
+                    <option value="HIIT">HIIT</option>
+                    <option value="Women’s Fitness">Women’s Fitness</option>
+                    <option value="Home Workouts">Home Workouts</option>
+                    <option value="Athletic Conditioning">Athletic Conditioning</option>
+                </select>
+                <select id="programDifficulty" aria-label="Filter by difficulty">
+                    <option value="all">Any Difficulty</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+            <div class="programs-grid container">
+                <article class="program-card glass-card reveal" data-goal="Fat Loss" data-level="Intermediate">
+                    <img src="https://images.pexels.com/photos/3823039/pexels-photo-3823039.jpeg" alt="Fat Loss Program">
+                    <div class="program-content">
+                        <h3>Fat Loss Program</h3>
+                        <p>Intermediate</p>
+                        <ul>
+                            <li>4 training days per week</li>
+                            <li>Trainer: Zoe Martinez</li>
+                            <li>Est. 500 kcal/session</li>
+                            <li>8 weeks</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="program-card glass-card reveal" data-goal="Muscle Gain" data-level="Advanced">
+                    <img src="https://images.pexels.com/photos/1552252/pexels-photo-1552252.jpeg" alt="Muscle Gain Program">
+                    <div class="program-content">
+                        <h3>Muscle Gain</h3>
+                        <p>Advanced</p>
+                        <ul>
+                            <li>5 strength sessions weekly</li>
+                            <li>Trainer: Luna Harper</li>
+                            <li>Est. 620 kcal/session</li>
+                            <li>12 weeks</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="program-card glass-card reveal" data-goal="HIIT" data-level="Intermediate">
+                    <img src="https://images.pexels.com/photos/3768915/pexels-photo-3768915.jpeg" alt="HIIT Training">
+                    <div class="program-content">
+                        <h3>HIIT Training</h3>
+                        <p>Intermediate</p>
+                        <ul>
+                            <li>High intensity circuits</li>
+                            <li>Trainer: Cole Bennett</li>
+                            <li>Est. 700 kcal/session</li>
+                            <li>6 weeks</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="program-card glass-card reveal" data-goal="Women’s Fitness" data-level="Beginner">
+                    <img src="https://images.pexels.com/photos/4761784/pexels-photo-4761784.jpeg" alt="Women’s Fitness">
+                    <div class="program-content">
+                        <h3>Women’s Fitness</h3>
+                        <p>Beginner</p>
+                        <ul>
+                            <li>Balanced strength & mobility</li>
+                            <li>Trainer: Ava Reed</li>
+                            <li>Est. 420 kcal/session</li>
+                            <li>8 weeks</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="program-card glass-card reveal" data-goal="Home Workouts" data-level="Beginner">
+                    <img src="https://images.pexels.com/photos/414029/pexels-photo-414029.jpeg" alt="Home Workouts">
+                    <div class="program-content">
+                        <h3>Home Workouts</h3>
+                        <p>Beginner</p>
+                        <ul>
+                            <li>Minimal equipment needed</li>
+                            <li>Trainer: Mia Thompson</li>
+                            <li>Est. 350 kcal/session</li>
+                            <li>4 weeks</li>
+                        </ul>
+                    </div>
+                </article>
+                <article class="program-card glass-card reveal" data-goal="Athletic Conditioning" data-level="Advanced">
+                    <img src="https://images.pexels.com/photos/7031929/pexels-photo-7031929.jpeg" alt="Athletic Conditioning">
+                    <div class="program-content">
+                        <h3>Athletic Conditioning</h3>
+                        <p>Advanced</p>
+                        <ul>
+                            <li>Speed, power, recovery</li>
+                            <li>Trainer: Joel Carter</li>
+                            <li>Est. 580 kcal/session</li>
+                            <li>10 weeks</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="booking-section" id="booking">
+            <div class="container section-heading">
+                <span class="section-label">Book a Session</span>
+                <h2>Reserve your premium coaching session with easy booking.</h2>
+            </div>
+            <div class="booking-grid container">
+                <div class="booking-info glass-card reveal">
+                    <h3>How it works</h3>
+                    <p>Select your trainer, choose a date and time, then confirm your session in moments. Available slots are updated for fast access.</p>
+                    <ul>
+                        <li>Choose certified trainers.</li>
+                        <li>Select a date that fits your schedule.</li>
+                        <li>Pick from available time slots.</li>
+                        <li>Receive instant confirmation.</li>
+                    </ul>
+                    <div class="availability-status">
+                        <span>Next available</span>
+                        <strong>Tomorrow at 8:00 AM</strong>
+                    </div>
+                </div>
+                <form action="index.php" method="post" id="bookingForm" class="booking-form glass-card reveal">
+                    <input type="hidden" name="action" value="book">
+                    <label>Name<input type="text" name="name" placeholder="Your full name" required></label>
+                    <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+                    <label>Phone<input type="tel" name="phone" placeholder="+254 700 000 000" required></label>
+                    <label>Trainer<select name="trainer" required>
+                        <option value="Joel Carter">Joel Carter</option>
+                        <option value="Mia Thompson">Mia Thompson</option>
+                        <option value="Ava Reed">Ava Reed</option>
+                        <option value="Cole Bennett">Cole Bennett</option>
+                        <option value="Luna Harper">Luna Harper</option>
+                        <option value="Zoe Martinez">Zoe Martinez</option>
+                    </select></label>
+                    <div class="booking-row">
+                        <label>Date<input type="date" name="session_date" required></label>
+                        <label>Time<select name="session_time" required>
+                            <option value="06:00 AM">06:00 AM</option>
+                            <option value="08:00 AM">08:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                        </select></label>
+                    </div>
+                    <label>Notes<textarea name="notes" placeholder="Your fitness goals or special requests"></textarea></label>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </form>
+            </div>
+        </section>
+        <section class="testimonials-section" id="testimonials">
+            <div class="container section-heading">
+                <span class="section-label">Success Stories</span>
+                <h2>Transformation stories powered by coaching and accountability.</h2>
+            </div>
+            <div class="testimonial-slider container reveal" id="testimonialSlider">
+                <article class="testimonial-card active">
+                    <div class="testimonial-media">
+                        <img src="https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg" alt="Before After 1">
+                        <span>Before & After</span>
+                    </div>
+                    <div class="testimonial-copy">
+                        <h3>From Stalled to Strong</h3>
+                        <p>“SASSY GYM gave me structure, energy, and a coach who held me accountable. I lost 14kg and gained a powerful mindset.”</p>
+                        <small>— Samuel N.</small>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-media">
+                        <img src="https://images.pexels.com/photos/4758212/pexels-photo-4758212.jpeg" alt="Before After 2">
+                        <span>Transformation</span>
+                    </div>
+                    <div class="testimonial-copy">
+                        <h3>Elite Results, Real Support</h3>
+                        <p>“My training plan was premium, my coach stayed on me, and the community drove me to complete my first competition.”</p>
+                        <small>— Grace K.</small>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-media">
+                        <img src="https://images.pexels.com/photos/3757374/pexels-photo-3757374.jpeg" alt="Before After 3">
+                        <span>Journey</span>
+                    </div>
+                    <div class="testimonial-copy">
+                        <h3>Confidence Through Consistency</h3>
+                        <p>“The accountability system made every session count. I dropped body fat, improved my endurance, and found a team I trust.”</p>
+                        <small>— Leah W.</small>
+                    </div>
+                </article>
+            </div>
+            <div class="slider-controls container reveal">
+                <button class="slider-dot active" data-index="0"></button>
+                <button class="slider-dot" data-index="1"></button>
+                <button class="slider-dot" data-index="2"></button>
+            </div>
+        </section>
+        <section class="tracker-section" id="bmi">
+            <div class="container section-heading">
+                <span class="section-label">Fitness Tracker</span>
+                <h2>BMI calculator, hydration tracker, and daily progress insights.</h2>
+            </div>
+            <div class="tracker-grid container reveal">
+                <div class="tracker-card glass-card">
+                    <h3>BMI Calculator</h3>
+                    <form id="bmiForm" class="form-card">
+                        <label>Height (cm)<input type="number" id="height" min="120" max="240" required></label>
+                        <label>Weight (kg)<input type="number" id="weight" min="35" max="200" required></label>
+                        <label>Age<input type="number" id="age" min="16" max="90" required></label>
+                        <select id="activityLevel">
+                            <option value="active">Active</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="light">Light</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Calculate BMI</button>
+                    </form>
+                    <div class="bmi-results" id="bmiResults">
+                        <p>Your BMI: <strong id="bmiValue">--</strong></p>
+                        <p>Status: <span id="bmiStatus">Awaiting input</span></p>
+                        <p>Recommended daily intake: <span id="goalMessage">Complete the form to see results.</span></p>
+                    </div>
+                </div>
+                <div class="tracker-summary glass-card">
+                    <div class="progress-group reveal">
+                        <span>Water Intake</span>
+                        <div class="progress-bar"><span id="waterProgress" style="width: 45%;"></span></div>
+                        <small>1.8L of 4L</small>
+                    </div>
+                    <div class="progress-group reveal">
+                        <span>Calories Goal</span>
+                        <div class="progress-bar"><span id="calorieProgress" style="width: 65%;"></span></div>
+                        <small>1,560 of 2,400 kcal</small>
+                    </div>
+                    <div class="progress-group reveal">
+                        <span>Weekly Training</span>
+                        <div class="progress-bar"><span id="trainingProgress" style="width: 80%;"></span></div>
+                        <small>4 of 5 sessions</small>
+                    </div>
+                    <div class="fitness-metrics">
+                        <div><strong>Cardio</strong><span>High</span></div>
+                        <div><strong>Strength</strong><span>Strong</span></div>
+                        <div><strong>Recovery</strong><span>Optimized</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="gallery-section" id="gallery">
+            <div class="container section-heading">
+                <span class="section-label">Gallery</span>
+                <h2>Premium atmosphere, equipment, and real member training moments.</h2>
+            </div>
+            <div class="gallery-grid container reveal">
+                <div class="gallery-item"><img src="https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg" alt="Gym interior"></div>
+                <div class="gallery-item"><img src="https://images.pexels.com/photos/2261485/pexels-photo-2261485.jpeg" alt="Weightlifting"></div>
+                <div class="gallery-item"><img src="https://images.pexels.com/photos/1552105/pexels-photo-1552105.jpeg" alt="Cardio workout"></div>
+                <div class="gallery-item"><img src="https://images.pexels.com/photos/414029/pexels-photo-414029.jpeg" alt="Group workout"></div>
+                <div class="gallery-item"><img src="https://images.pexels.com/photos/3768915/pexels-photo-3768915.jpeg" alt="Coaching session"></div>
+                <div class="gallery-item"><img src="https://images.pexels.com/photos/7031929/pexels-photo-7031929.jpeg" alt="Athletic training"></div>
+            </div>
+        </section>
+        <section class="contact-section" id="contact">
+            <div class="container section-heading">
+                <span class="section-label">Contact</span>
+                <h2>Get in touch with SASSY GYM AND FITNESS on Croton–Murram Road.</h2>
+            </div>
+            <div class="contact-grid container reveal">
+                <div class="contact-details glass-card">
+                    <h3>Visit Us</h3>
+                    <p>Premium training center along Croton–Murram Road, Nairobi.</p>
+                    <div class="contact-info">
+                        <div><strong>Phone</strong><a href="tel:+254700000000">+254 700 000 000</a></div>
+                        <div><strong>WhatsApp</strong><a href="https://wa.me/254700000000" target="_blank">Chat Now</a></div>
+                        <div><strong>Hours</strong><span>Mon-Fri: 05:00 - 22:00</span></div>
+                        <div><strong>Saturday</strong><span>06:00 - 18:00</span></div>
+                    </div>
+                    <div class="social-links-footer">
+                        <a href="#">Instagram</a>
+                        <a href="#">Facebook</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+                <form action="index.php" method="post" id="contactForm" class="contact-form glass-card">
+                    <input type="hidden" name="action" value="contact">
+                    <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+                    <label>Email<input type="email" name="email" placeholder="Your email" required></label>
+                    <label>Phone<input type="tel" name="phone" placeholder="Contact number"></label>
+                    <label>Message<textarea name="message" placeholder="Your message" required></textarea></label>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+            <div class="map-frame container reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126743.48324735322!2d36.7260832049847!3d-1.2823281919071532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d58e45e66f%3A0x4bf06e0709488219!2sMurram%20Road%2C%20Nairobi!5e0!3m2!1sen!2ske!4v168xxx" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="footer-logo" href="#hero">SASSY GYM AND FITNESS</a>
+                <p>Premium accountability coaching for members who want long-term transformation.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="#about">About</a>
+                <a href="#plans">Plans</a>
+                <a href="#trainers">Trainers</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div>
+                <h4>Membership</h4>
+                <a href="#membership">Register</a>
+                <a href="#booking">Book</a>
+                <a href="#bmi">Tracker</a>
+            </div>
+            <div>
+                <h4>Newsletter</h4>
+                <p>Stay motivated with updates, premium hacks, and program launches.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Email address" required>
+                    <button type="submit" class="btn btn-tertiary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>© 2026 SASSY GYM AND FITNESS. All rights reserved.</p>
+        </div>
+    </footer>
+    <div class="feedback-modal" id="feedbackModal" aria-hidden="true">
+        <div class="modal-card">
+            <h3 id="feedbackTitle">Message</h3>
+            <p id="feedbackMessage">Your action was processed.</p>
+            <button class="btn btn-primary" id="feedbackClose">Close</button>
+        </div>
+    </div>
+    <!-- FEEDBACK_SCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
