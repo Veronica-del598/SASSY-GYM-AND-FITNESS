@@ -3,7 +3,7 @@ session_start();
 $dbHost = 'localhost';
 $dbUser = 'root';
 $dbPass = '';
-$dbName = 'sassy_gym';
+$dbName = 'sassy_gym_db';
 $mysqli = new mysqli($dbHost, $dbUser, $dbPass, $dbName);
 if ($mysqli->connect_error) {
     die('Database connection failed: ' . $mysqli->connect_error);
