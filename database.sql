@@ -52,6 +52,15 @@ CREATE TABLE IF NOT EXISTS testimonials (
     rating DECIMAL(2,1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS trainer_availability (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    trainer_id INT NOT NULL,
+    available_date DATE NOT NULL,
+    available_time VARCHAR(20) NOT NULL,
+    is_booked TINYINT(1) NOT NULL DEFAULT 0,
+    FOREIGN KEY (trainer_id) REFERENCES trainers(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE IF NOT EXISTS bookings (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NULL,
@@ -59,10 +68,11 @@ CREATE TABLE IF NOT EXISTS bookings (
     client_email VARCHAR(160) NOT NULL,
     client_phone VARCHAR(40) NOT NULL,
     trainer_name VARCHAR(120) NOT NULL,
+    membership_plan VARCHAR(100) NOT NULL,
     session_date DATE NOT NULL,
-    session_time VARCHAR(15) NOT NULL,
+    session_time VARCHAR(20) NOT NULL,
     notes TEXT NULL,
-    status VARCHAR(60) NOT NULL DEFAULT 'confirmed',
+    status VARCHAR(60) NOT NULL DEFAULT 'pending',
     created_at DATETIME NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -83,6 +93,16 @@ INSERT INTO trainers (name, specialization, experience_years, rating, certificat
 ('Cole Bennett', 'CrossFit and Conditioning', 9, 4.9, 'CF-L1, Olympic Lifting Coach', 'CrossFit', 'https://images.pexels.com/photos/4164032/pexels-photo-4164032.jpeg'),
 ('Luna Harper', 'Bodybuilding and Strength', 10, 5.0, 'IFBB Pro, Supplement Coach', 'Bodybuilding', 'https://images.pexels.com/photos/1421286/pexels-photo-1421286.jpeg'),
 ('Zoe Martinez', 'Weight Loss Coach', 5, 4.8, 'NASM Certified, Nutrition Coach', 'Weight Loss', 'https://images.pexels.com/photos/4324027/pexels-photo-4324027.jpeg');
+
+INSERT INTO trainer_availability (trainer_id, available_date, available_time, is_booked) VALUES
+(1, '2026-06-01', '06:00 AM', 0),
+(1, '2026-06-01', '08:00 AM', 0),
+(2, '2026-06-02', '10:00 AM', 0),
+(2, '2026-06-02', '04:00 PM', 0),
+(3, '2026-06-03', '06:00 PM', 0),
+(4, '2026-06-04', '07:00 AM', 0),
+(5, '2026-06-05', '05:00 PM', 0),
+(6, '2026-06-06', '12:00 PM', 0);
 
 INSERT INTO memberships (name, price, period, features, highlight) VALUES
 ('Starter Plan', 49.00, 'month', 'Access to premium equipment; 2 coaching sessions / week; Basic nutrition guide; Community workouts', 'Ideal for kickstarting accountability'),

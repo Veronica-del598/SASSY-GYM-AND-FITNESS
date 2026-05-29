@@ -22,15 +22,42 @@ const trainingProgress = document.getElementById('trainingProgress');
 const trainerSearchInput = document.getElementById('trainerSearch');
 const programSearchInput = document.getElementById('programSearch');
 const newsForm = document.getElementById('newsletterForm');
+const trainerSelect = document.getElementById('trainerSelect');
+const membershipPlan = document.getElementById('membershipPlan');
+const sessionDate = document.getElementById('sessionDate');
+const sessionTime = document.getElementById('sessionTime');
+const phpBaseUrl = (() => {
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const isPhpServer = window.location.port === '8000';
+    return isLocalHost && !isPhpServer ? 'http://localhost:8000' : '';
+})();
 
 let currentTestimonial = 0;
+let trainerAvailability = [];
 
-window.addEventListener('load', () => {
+const fallbackPlans = [
+    { name: 'Starter Plan', price: '$49.00' },
+    { name: 'Pro Plan', price: '$89.00' },
+    { name: 'Elite Transformation Plan', price: '$149.00' }
+];
+
+const fallbackAvailability = [
+    { name: 'Joel Carter', specialization: 'Strength Training Specialist', availability: [{ date: '2026-06-01', times: ['06:00 AM', '08:00 AM'] }] },
+    { name: 'Mia Thompson', specialization: 'Cardio and Endurance Coach', availability: [{ date: '2026-06-02', times: ['10:00 AM', '04:00 PM'] }] },
+    { name: 'Ava Reed', specialization: 'Yoga and Recovery Coach', availability: [{ date: '2026-06-03', times: ['06:00 PM'] }] }
+];
+
+window.addEventListener('load', async () => {
+    document.querySelectorAll('form[action="index.php"]').forEach(form => {
+        form.action = phpBaseUrl ? `${phpBaseUrl}/index.php` : 'index.php';
+    });
+
     pageLoader?.classList.add('loaded');
     setTimeout(() => pageLoader?.remove(), 700);
     revealOnScroll();
     startCounters();
     activateTestimonial(0);
+    await loadBookingData();
     if (window.pageFeedback) {
         openFeedback(window.pageFeedback.message, window.pageFeedback.type);
     }
@@ -83,6 +110,15 @@ newsForm?.addEventListener('submit', event => {
     event.preventDefault();
     openFeedback('You are now subscribed to premium member updates!', 'success');
     newsForm.reset();
+});
+
+trainerSelect?.addEventListener('change', () => {
+    populateDateOptions(trainerSelect.value);
+    sessionTime.innerHTML = '<option value="">Select a date first</option>';
+});
+
+sessionDate?.addEventListener('change', () => {
+    populateTimeOptions(trainerSelect.value, sessionDate.value);
 });
 
 function revealOnScroll() {
@@ -159,6 +195,100 @@ function openFeedback(message, type = 'info') {
 
 function closeFeedback() {
     feedbackModal?.classList.remove('show');
+}
+
+async function loadBookingData() {
+    try {
+        const [plansRes, availabilityRes] = await Promise.all([
+            fetch(phpEndpoint('index.php?action=plans_json'), { cache: 'no-store' }),
+            fetch(phpEndpoint('index.php?action=availability_json'), { cache: 'no-store' })
+        ]);
+
+        const plansText = await plansRes.text();
+        const availabilityText = await availabilityRes.text();
+
+        const plans = safeParseJson(plansText, fallbackPlans);
+        const availability = safeParseJson(availabilityText, fallbackAvailability);
+
+        membershipPlan.innerHTML = '<option value="">Choose a plan</option>';
+        plans.forEach(plan => {
+            const option = document.createElement('option');
+            option.value = plan.name;
+            option.textContent = `${plan.name} — ${plan.price}`;
+            membershipPlan.appendChild(option);
+        });
+
+        trainerAvailability = availability;
+        trainerSelect.innerHTML = '<option value="">Choose a trainer</option>';
+        availability.forEach(trainer => {
+            const option = document.createElement('option');
+            option.value = trainer.name;
+            option.textContent = `${trainer.name} (${trainer.specialization})`;
+            trainerSelect.appendChild(option);
+        });
+    } catch (error) {
+        console.error('Booking data load failed', error);
+        applyFallbackBookingData();
+    }
+}
+
+function safeParseJson(text, fallback) {
+    try {
+        const parsed = JSON.parse(text);
+        return Array.isArray(parsed) ? parsed : fallback;
+    } catch (error) {
+        console.warn('JSON parse failed, using fallback data.', error);
+        return fallback;
+    }
+}
+
+function phpEndpoint(path) {
+    return phpBaseUrl ? `${phpBaseUrl}/${path}` : path;
+}
+
+function applyFallbackBookingData() {
+    membershipPlan.innerHTML = '<option value="">Choose a plan</option>';
+    fallbackPlans.forEach(plan => {
+        const option = document.createElement('option');
+        option.value = plan.name;
+        option.textContent = `${plan.name} — ${plan.price}`;
+        membershipPlan.appendChild(option);
+    });
+
+    trainerAvailability = fallbackAvailability;
+    trainerSelect.innerHTML = '<option value="">Choose a trainer</option>';
+    fallbackAvailability.forEach(trainer => {
+        const option = document.createElement('option');
+        option.value = trainer.name;
+        option.textContent = `${trainer.name} (${trainer.specialization})`;
+        trainerSelect.appendChild(option);
+    });
+}
+
+function populateDateOptions(trainerName) {
+    sessionDate.innerHTML = '<option value="">Select a date</option>';
+    const trainer = trainerAvailability.find(item => item.name === trainerName);
+    if (!trainer) return;
+    trainer.availability.forEach(slot => {
+        const option = document.createElement('option');
+        option.value = slot.date;
+        option.textContent = slot.date;
+        sessionDate.appendChild(option);
+    });
+}
+
+function populateTimeOptions(trainerName, date) {
+    sessionTime.innerHTML = '<option value="">Select a time</option>';
+    const trainer = trainerAvailability.find(item => item.name === trainerName);
+    if (!trainer) return;
+    const slot = trainer.availability.find(item => item.date === date);
+    if (!slot) return;
+    slot.times.forEach(time => {
+        const option = document.createElement('option');
+        option.value = time;
+        option.textContent = time;
+        sessionTime.appendChild(option);
+    });
 }
 
 function getBmiCategory(bmi) {

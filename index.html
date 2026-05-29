@@ -95,51 +95,7 @@
                 </article>
             </div>
         </section>
-        <!-- Membership Section -->
-        <section class="membership-section" id="membership">
-            <div class="container section-heading">
-                <span class="section-label">Membership System</span>
-                <h2>Secure registration, login, and progress tracking built for premium members.</h2>
-            </div>
-            <div class="membership-grid container">
-                <div class="membership-card glass-card reveal">
-                    <h3>Sign Up</h3>
-                    <form action="index.php" method="post" id="registerForm" class="form-card">
-                        <input type="hidden" name="action" value="register">
-                        <label>Full Name<input type="text" name="full_name" placeholder="Jane Doe" required></label>
-                        <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
-                        <label>Password<input type="password" name="password" placeholder="Secure password" required></label>
-                        <label>Membership Plan<select name="membership" required>
-                            <option value="Starter Plan">Starter Plan</option>
-                            <option value="Pro Plan">Pro Plan</option>
-                            <option value="Elite Transformation Plan">Elite Transformation Plan</option>
-                        </select></label>
-                        <button type="submit" class="btn btn-primary">Create Account</button>
-                    </form>
-                </div>
-                <div class="membership-card glass-card reveal">
-                    <h3>Member Login</h3>
-                    <form action="index.php" method="post" id="loginForm" class="form-card">
-                        <input type="hidden" name="action" value="login">
-                        <label>Email<input type="email" name="email" placeholder="member@example.com" required></label>
-                        <label>Password<input type="password" name="password" placeholder="Enter password" required></label>
-                        <button type="submit" class="btn btn-secondary">Secure Login</button>
-                    </form>
-                </div>
-                <div class="dashboard-card glass-card reveal">
-                    <h3>Member Dashboard Simulation</h3>
-                    <div class="dashboard-stats">
-                        <div><strong>Weekly Sessions</strong><span>5 / 5</span></div>
-                        <div><strong>Accountability Score</strong><span>94%</span></div>
-                        <div><strong>Fat Loss Target</strong><span>3.2 kg</span></div>
-                    </div>
-                    <div class="progress-group">
-                        <span>Progress Cycle</span>
-                        <div class="progress-bar"><span style="width: 78%;"></span></div>
-                        <small>78% complete</small>
-                    </div>
-                </div>
-            </div>
+       
         </section>
         <!-- Membership Plans Section -->
         <section class="plans-section" id="plans">
@@ -313,7 +269,7 @@
                         <p>Intermediate</p>
                         <ul>
                             <li>4 training days per week</li>
-                            <li>Trainer: Zoe Martinez</li>
+                            <li>Trainer: Clarabel Njeri</li>
                             <li>Est. 500 kcal/session</li>
                             <li>8 weeks</li>
                         </ul>
@@ -326,7 +282,7 @@
                         <p>Advanced</p>
                         <ul>
                             <li>5 strength sessions weekly</li>
-                            <li>Trainer: Luna Harper</li>
+                            <li>Trainer: Patrick Johnson</li>
                             <li>Est. 620 kcal/session</li>
                             <li>12 weeks</li>
                         </ul>
@@ -339,7 +295,7 @@
                         <p>Intermediate</p>
                         <ul>
                             <li>High intensity circuits</li>
-                            <li>Trainer: Cole Bennett</li>
+                            <li>Trainer: Mia Thompson</li>
                             <li>Est. 700 kcal/session</li>
                             <li>6 weeks</li>
                         </ul>
@@ -352,7 +308,8 @@
                         <p>Beginner</p>
                         <ul>
                             <li>Balanced strength & mobility</li>
-                            <li>Trainer: Ava Reed</li>
+                            <li>Trainer: Joel Carter
+                            </li>
                             <li>Est. 420 kcal/session</li>
                             <li>8 weeks</li>
                         </ul>
@@ -365,7 +322,7 @@
                         <p>Beginner</p>
                         <ul>
                             <li>Minimal equipment needed</li>
-                            <li>Trainer: Mia Thompson</li>
+                            <li>Trainer: Eva Reed</li>
                             <li>Est. 350 kcal/session</li>
                             <li>4 weeks</li>
                         </ul>
@@ -378,7 +335,7 @@
                         <p>Advanced</p>
                         <ul>
                             <li>Speed, power, recovery</li>
-                            <li>Trainer: Joel Carter</li>
+                            <li>Trainer: Martin Kariuki</li>
                             <li>Est. 580 kcal/session</li>
                             <li>10 weeks</li>
                         </ul>
@@ -412,23 +369,18 @@
                     <label>Name<input type="text" name="name" placeholder="Your full name" required></label>
                     <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
                     <label>Phone<input type="tel" name="phone" placeholder="+254 700 000 000" required></label>
-                    <label>Trainer<select name="trainer" required>
-                        <option value="Joel Carter">Joel Carter</option>
-                        <option value="Mia Thompson">Mia Thompson</option>
-                        <option value="Ava Reed">Ava Reed</option>
-                        <option value="Cole Bennett">Cole Bennett</option>
-                        <option value="Luna Harper">Luna Harper</option>
-                        <option value="Zoe Martinez">Zoe Martinez</option>
+                    <label>Membership Plan<select id="membershipPlan" name="membership_plan" required>
+                        <option value="">Loading plans...</option>
+                    </select></label>
+                    <label>Trainer<select id="trainerSelect" name="trainer" required>
+                        <option value="">Loading trainers...</option>
                     </select></label>
                     <div class="booking-row">
-                        <label>Date<input type="date" name="session_date" required></label>
-                        <label>Time<select name="session_time" required>
-                            <option value="06:00 AM">06:00 AM</option>
-                            <option value="08:00 AM">08:00 AM</option>
-                            <option value="10:00 AM">10:00 AM</option>
-                            <option value="12:00 PM">12:00 PM</option>
-                            <option value="04:00 PM">04:00 PM</option>
-                            <option value="06:00 PM">06:00 PM</option>
+                        <label>Date<select id="sessionDate" name="session_date" required>
+                            <option value="">Select a trainer first</option>
+                        </select></label>
+                        <label>Time<select id="sessionTime" name="session_time" required>
+                            <option value="">Select a date first</option>
                         </select></label>
                     </div>
                     <label>Notes<textarea name="notes" placeholder="Your fitness goals or special requests"></textarea></label>
